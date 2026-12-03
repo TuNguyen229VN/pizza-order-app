@@ -34,8 +34,8 @@ export default function BannersTable({ loadingData, banners, setEditedBanner, se
                             banners?.length > 0 ?
                                 banners.map((banner) => (
                                     <tr className="transition-colors hover:bg-surface-container-low group" key={banner._id}>
-                                        <td className="px-4 py-4 md:px-6">
-                                            {!loadingImage[banner._id] && <SkeletonLoadingBox className='w-full h-full' />}
+                                        <td className="relative px-4 py-4 md:px-6">
+                                            {!loadingImage[banner._id] && <SkeletonLoadingBox className='absolute flex items-center justify-center w-12 h-12' />}
                                             <Image width={200} height={200} alt="Pizza Thumbnail" className={`object-cover w-12 h-12 border rounded border-outline-variant ${!loadingImage[banner._id] ? "opacity-0" : "opacity-100"} `} onLoad={() => setLoadingImage(prev => ({ ...prev, [banner._id]: true }))} src={banner.image || "/images/noimage.png"} />
                                         </td>
                                         <td className="px-4 py-4 md:px-6 text-on-surface ">

@@ -32,8 +32,8 @@ export default function CategoryTable({ loadingData, categories, setEditedCatego
                     ) : categories?.length > 0 ?
                         categories.map((category) => (
                             <tr className="transition-colors hover:bg-surface-container-low group" key={category._id}>
-                                <td className="px-4 py-4 md:px-6">
-                                    {!loadingImage[category._id] && <SkeletonLoadingBox className='w-full h-full' />}
+                                <td className="relative px-4 py-4 md:px-6">
+                                    {!loadingImage[category._id] && <SkeletonLoadingBox className='absolute flex items-center justify-center w-12 h-12' />}
                                     <Image width={200} height={200} onLoad={() => setLoadingImage(prev => ({ ...prev, [category._id]: true }))} alt="Pizza Thumbnail" className={`object-cover w-12 h-12 border rounded border-outline-variant ${!loadingImage[category._id] ? "opacity-0" : "opacity-100"}`} src={category.image || "/images/noimage.png"} />
                                 </td>
                                 <td className="px-4 py-4 md:px-6 text-on-surface ">

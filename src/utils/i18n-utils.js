@@ -10,8 +10,8 @@ export const getSlotLabel = (slot, idx) => {
 };
 
 export const getLabel = (t, name) => {
-    if (!name) return name;
-    const key = name.normalize("NFC").replace(/\s+/g, " ").trim();
-    const value = t.has(key) ? t(key) : name;
-    return value;
+    if (name === null || name === undefined || name === "") return name;
+
+    const key = String(name).normalize("NFC").replace(/\s+/g, " ").trim();
+    return t.has(key) ? t(key) : name;
 };
