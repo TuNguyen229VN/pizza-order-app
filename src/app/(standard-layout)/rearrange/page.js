@@ -30,6 +30,33 @@ const TABS = [
     { key: "menuItem", label: "Món ăn" },
 ];
 
+function Thumb({ src, alt }) {
+    const [loaded, setLoaded] = useState(false);
+    const [direct, setDirect] = useState(false); // bỏ qua /_next/image
+    const [failed, setFailed] = useState(false);
+
+    if (failed) {
+        return <div className="w-10 h-10 bg-gray-200 rounded shrink-0 dark:bg-gray-700" />;
+    }
+
+    return (
+        <div className="relative w-10 h-10 shrink-0">
+            {!loaded && <SkeletonLoadingBox className="absolute w-10 h-10" />}
+            <Image
+                key={direct ? "direct" : "optimized"}
+                src={src}
+                alt={alt}
+                width={40}
+                height={40}
+                unoptimized={direct}
+                onLoad={() => setLoaded(true)}
+                onError={() => (direct ? setFailed(true) : setDirect(true))}
+                className={`object-cover w-10 h-10 rounded ${loaded ? "opacity-100" : "opacity-0"}`}
+            />
+        </div>
+    );
+}
+
 function SortableItem({ item }) {
     const sTrans = useTranslations("System");
     const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: item._id });
@@ -48,10 +75,14 @@ function SortableItem({ item }) {
         >
             <span className="text-gray-400 select-none">☰</span>
             {item.image && (
-                <>
-                    {!loadingImage[item._id] && <SkeletonLoadingBox className='w-full h-full' />}
-                    <Image src={item.image} onLoad={() => setLoadingImage(prev => ({ ...prev, [item._id]: true }))} alt={item.name} width={200} height={200} className={`object-cover w-10 h-10 rounded ${!loadingImage[item._id] ? "opacity-0" : "opacity-100"}`} />
-                </>
+                <div className="relative">
+                    {!loadingImage[item._id] && <SkeletonLoadingBox className='absolute w-10 h-10' />}
+                    <Image
+                        src={item.image}
+                        onLoad={() => setLoadingImage(prev => ({ ...prev, [item._id]: true }))}
+                        onError={() => setLoadingImage(prev => ({ ...prev, [item._id]: true }))}
+                        alt={item.name} width={200} height={200} className={`object-cover w-10 h-10 rounded ${!loadingImage[item._id] ? "opacity-0 " : "opacity-100 "}`} />
+                </div>
             )}
             <div className="flex-1 min-w-0">
                 <span className="font-medium">{item.name}</span>
@@ -229,7 +260,7 @@ export default function RearrangePage() {
                                             : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200"
                                         }`}
                                 >
-                                    {getLabel(sTrans,tab.label)}
+                                    {getLabel(sTrans, tab.label)}
                                 </button>
                             ))}
                         </div>
@@ -241,7 +272,7 @@ export default function RearrangePage() {
                                 onChange={e => setParentId(e.target.value)}
                                 className="w-full px-3 py-2 mb-4 border rounded-lg dark:bg-background dark:border-gray-700"
                             >
-                                <option value="">-- {sTrans("ChọnSelect")} {getLabel(sTrans,parentLabel)} --</option>
+                                <option value="">-- {sTrans("ChọnSelect")} {getLabel(sTrans, parentLabel)} --</option>
                                 {parentList.map(p => (
                                     <option key={p._id} value={p._id}>{p.name}</option>
                                 ))}
@@ -252,7 +283,7 @@ export default function RearrangePage() {
                         {loading ? (
                             <div className="py-12 text-center text-gray-400">{sTrans("Đang tải")}...</div>
                         ) : needsParent && !parentId ? (
-                            <div className="py-12 text-center text-gray-400">{sTrans("Chọn")} {getLabel(sTrans,parentLabel)} {sTrans("để xem danh sách")}</div>
+                            <div className="py-12 text-center text-gray-400">{sTrans("Chọn")} {getLabel(sTrans, parentLabel)} {sTrans("để xem danh sách")}</div>
                         ) : items.length === 0 ? (
                             <div className="py-12 text-center text-gray-400">{sTrans("Không có dữ liệu")}</div>
                         ) : (

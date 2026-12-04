@@ -136,7 +136,7 @@ export default function ComboOrderPage() {
 
             <div className='flex flex-col-reverse mb-4 md:flex-row'>
                 <div className='w-full p-4 md:w-1/2 '>
-                    <h4 className='mb-4 text-lg font-bold capitalize md:text-3xl'>{getLabel(hTrans,combos?.name)}</h4>
+                    <h4 className='mb-4 text-lg font-bold capitalize md:text-3xl'>{getLabel(hTrans, combos?.name)}</h4>
                     <ul className='pl-5 mb-4 text-sm list-disc'>
                         {combos?.slots
                             ?.map((slot, index) => {
@@ -144,11 +144,11 @@ export default function ComboOrderPage() {
                                 if (!category) return null;
 
                                 const qty = String(slot.quantity).padStart(2, "0");
-                                const sizeText = slot?.size ? ` (${getLabel(hTrans,slot.size.name).toLowerCase()})` : '';
+                                const sizeText = slot?.size ? ` (${getLabel(hTrans, slot.size.name).toLowerCase()})` : '';
 
-                                if (slot.label) return <li key={`${slot.category}-${index}`}>{getLabel(hTrans,slot.label)}</li>;
+                                if (slot.label) return <li key={`${slot.category}-${index}`}>{getLabel(hTrans, slot.label)}</li>;
 
-                                if (slot?.size) return <li key={`${slot.category}-${index}`}>{qty} {getLabel(hTrans,category.name)}{getLabel(hTrans,sizeText)}</li>;
+                                if (slot?.size) return <li key={`${slot.category}-${index}`}>{qty} {getLabel(hTrans, category.name)}{getLabel(hTrans, sizeText)}</li>;
 
                                 if (slot.allowedItems?.length) {
                                     const allowed = menuItems?.filter(mi =>
@@ -160,11 +160,11 @@ export default function ComboOrderPage() {
                                     const isSelectAll = allInCategory.length > 0 && allowed.length === allInCategory.length;
 
                                     if (!isSelectAll && allowed.length > 0) {
-                                        return <li key={`${slot.category}-${index}`}>{qty} {allowed.map(mi => getLabel(hTrans,mi.name)).join(" / ")}</li>;
+                                        return <li key={`${slot.category}-${index}`}>{qty} {allowed.map(mi => getLabel(hTrans, mi.name)).join(" / ")}</li>;
                                     }
                                 }
 
-                                return <li key={`${slot.category}-${index}`}>{qty} {getLabel(hTrans,category.name)}</li>;
+                                return <li key={`${slot.category}-${index}`}>{qty} {getLabel(hTrans, category.name)}</li>;
                             })
                             .filter(Boolean)
                             || <li>{sTrans("Chưa có")}</li>}
@@ -184,7 +184,10 @@ export default function ComboOrderPage() {
                 </div>
                 <div className='relative w-full md:w-1/2 md:h-[286px] h-[187px]'>
                     {loadingImage && <SkeletonLoadingBox className='w-full h-full' />}
-                    <Image onLoad={() => setLoadingImage(false)} src={combos?.image} alt={combos?.name} fill className={`object-cover object-center w-full h-full ${loadingImage ? "opacity-0" : "opacity-100"}`} sizes="(max-width: 768px) 100vw, 50vw" quality={90} />
+                    <Image
+                        onLoad={() => setLoadingImage(false)}
+                        onError={() => setLoadingImage(false)} 
+                        src={combos?.image} alt={combos?.name} fill className={`object-cover object-center w-full h-full ${loadingImage ? "opacity-0" : "opacity-100"}`} sizes="(max-width: 768px) 100vw, 50vw" quality={90} />
                 </div>
             </div>
             {open && <ComboSelector mode={comboCartId ? "edit" : "add"} chooseTabIndex={chooseTabIndex} setChooseTabIndex={setChooseTabIndex} comboChooseList={comboChooseList} setComboChooseList={setComboChooseList} categories={categories} combo={combos} onClose={() => {
