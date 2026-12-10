@@ -137,6 +137,7 @@ const MenuItems = ({ recomStyle, ...menuItem }) => {
                 src={image}
                 alt={name}
                 quality={100}
+                sizes={isPizza ? "(min-width: 768px) 840px, 100vw" : "(min-width: 768px) 560px, 100vw"}
                 onLoad={() => setLoadingImage(false)}
                 fill
                 className={`object-cover ${isPizza ? "md:scale-150 left-0 md:!-left-[15%]" : ""}  ${loadingImage ? "opacity-0" : "opacity-100"}`}
@@ -148,8 +149,8 @@ const MenuItems = ({ recomStyle, ...menuItem }) => {
             <div className="flex flex-col flex-1">
               <div className="overflow-auto h-[calc(100%-80px)] p-5 lg:w-[570px]">
                 <div>
-                  <h3 className="md:text-2xl leading-[30px] font-semibold break-words absolute md:static top-0 left-0 bg-white md:bg-none w-full  p-3 md:p-0">{getLabel(hTrans,name)}</h3>
-                  <p className="text-sm break-words md:mt-2 md:text-base text-secondary">{getLabel(hTrans,description)}</p>
+                  <h3 className="md:text-2xl leading-[30px] font-semibold break-words absolute md:static top-0 left-0 bg-white md:bg-none w-full  p-3 md:p-0">{getLabel(hTrans, name)}</h3>
+                  <p className="text-sm break-words md:mt-2 md:text-base text-secondary">{getLabel(hTrans, description)}</p>
                   <div className='flex flex-wrap items-center gap-4 mt-2'>
                     {tags && tags.map((tag, index) => (
                       <RenderTag key={index} tag={tag} haveName={true} />

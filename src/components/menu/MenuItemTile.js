@@ -39,6 +39,11 @@ export default function MenuItemTile({ onClick, onAddToCart, addToCartRef, addTo
                     alt={name}
                     onLoad={() => setLoadingImage(false)}
                     fill
+                    sizes={
+                        recomStyle
+                            ? (isPizza ? "(min-width: 768px) 260px, 180px" : "(min-width: 768px) 161px, 111px")
+                            : (isPizza ? "(min-width: 1024px) 350px, 210px" : "(min-width: 1024px) 220px, 130px")
+                    }
                     className={`transition-transform duration-500 group-hover:scale-110 ${isPizza ? "object-contain scale-[1.4] group-hover:scale-[1.6]" : "object-cover scale-100"} ${loadingImage ? "opacity-0" : "opacity-100"}`}
                     style={
                         isPizza ? { objectPosition: "left center", top: recomStyle ? "10%" : "20%", left: recomStyle ? "-20%" : "-30%", } : {}
@@ -47,8 +52,8 @@ export default function MenuItemTile({ onClick, onAddToCart, addToCartRef, addTo
             </div>
             <div className='flex flex-col justify-between flex-1 w-full p-4 pl-2'>
                 <div>
-                    <h4 className={`${recomStyle === "recomStyle" ? "font-medium md:text-xl lg:text-2xl" : "font-semibold"} text-sm md:text-2xl  md:leading-[30px] capitalize text-[#374151] line-clamp-2`}>{getLabel(hTrans,name)}</h4>
-                    {!recomStyle && <p className='text-sm md:text-lg leading-[26px] text-secondary line-clamp-1'>{getLabel(hTrans,description)}</p>}
+                    <h4 className={`${recomStyle === "recomStyle" ? "font-medium md:text-xl lg:text-2xl" : "font-semibold"} text-sm md:text-2xl  md:leading-[30px] capitalize text-[#374151] line-clamp-2`}>{getLabel(hTrans, name)}</h4>
+                    {!recomStyle && <p className='text-sm md:text-lg leading-[26px] text-secondary line-clamp-1'>{getLabel(hTrans, description)}</p>}
                     <div className='flex flex-wrap items-center gap-4 mt-2'>
                         {tags && tags.map((tag, index) => (
                             <RenderTag key={index} tag={tag} />
